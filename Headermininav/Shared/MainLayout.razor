@@ -4,6 +4,11 @@
 
 <div class="column-layout master-view-container">
     <IgbNavbar class="navbar" master_view-scope>
+        <IgbIconButton Variant="IconButtonVariant.Flat" slot="start" @onclick=@(e => _navDrawer!.ToggleAsync())>
+            <span class="material-icons">
+                menu
+            </span>
+        </IgbIconButton>
         <div class="row-layout group">
             <h6 class="h6">
                 App Name
@@ -26,7 +31,7 @@
         </IgbIconButton>
     </IgbNavbar>
     <div class="row-layout group_1">
-        <IgbNavDrawer Position="NavDrawerPosition.Relative" class="nav-drawer" master_view-scope>
+        <IgbNavDrawer Open=true Position="NavDrawerPosition.Relative" @ref=_navDrawer class="nav-drawer" master_view-scope>
             <div slot="mini">
                 <IgbNavDrawerItem Active="@IsActive("view-1")" @onclick=@(() => NavigationManager.NavigateTo($"view-1"))>
                     <span slot="icon">
@@ -50,13 +55,29 @@
                     </span>
                 </IgbNavDrawerItem>
             </div>
-            <IgbNavDrawerItem>
+            <IgbNavDrawerItem Active="@IsActive("view-1")" @onclick=@(() => NavigationManager.NavigateTo($"view-1"))>
                 <span slot="icon">
                     <span class="material-icons icon">
                         account_circle
                     </span>
                 </span>
-                <div slot="content">Title goes here</div>
+                <div slot="content">Account</div>
+            </IgbNavDrawerItem>
+            <IgbNavDrawerItem Active="@IsActive("view-2")" @onclick=@(() => NavigationManager.NavigateTo($"view-2"))>
+                <span slot="icon">
+                    <span class="material-icons icon">
+                        assignment_turned_in
+                    </span>
+                </span>
+                <div slot="content">Tasks</div>
+            </IgbNavDrawerItem>
+            <IgbNavDrawerItem Active="@IsActive("view-3")" @onclick=@(() => NavigationManager.NavigateTo($"view-3"))>
+                <span slot="icon">
+                    <span class="material-icons icon">
+                        assessment
+                    </span>
+                </span>
+                <div slot="content">Reports</div>
             </IgbNavDrawerItem>
         </IgbNavDrawer>
         <div class="view-container">
@@ -66,6 +87,7 @@
 </div>
 
 @code {
+    private IgbNavDrawer? _navDrawer;
 
     public bool IsActive(string targetPath)
     {
