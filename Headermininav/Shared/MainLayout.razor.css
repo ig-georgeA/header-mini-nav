@@ -35,7 +35,7 @@
 .nav-drawer {
     min-width: min-content;
     min-height: 0;
-    max-width: 320px;
+    max-width: 240px;
     flex-shrink: 0;
 }
 .view-container {
@@ -47,7 +47,7 @@
     flex-basis: 0;
 }
 .nav-drawer::part(base) {
-    width: 320px;
+    width: 240px;
 }
 .h6 {
     margin: 0;
